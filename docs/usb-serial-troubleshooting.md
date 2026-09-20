@@ -265,7 +265,7 @@ uv run rotation-platform --config config.toml validate
 示例配置应输出：
 
 ```text
-配置有效；控制器速度: 400 脉冲/秒
+配置有效；控制器速度: 36000 脉冲/秒
 ```
 
 ### 第五步：进行最小运动测试

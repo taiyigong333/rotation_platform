@@ -30,17 +30,17 @@ class FakeSerial:
 def test_platform_runs_with_configured_speed_and_direction():
     port = FakeSerial()
     controller = CL01AController(serial_port=port)
-    platform = RotationPlatform(controller, MotionConfig(speed=45, pulses_per_revolution=3200))
+    platform = RotationPlatform(controller, MotionConfig())
     platform.run()
-    assert port.writes == [bytes.fromhex("55 AA 06 09 90 01 00 00 00 C3")]
+    assert port.writes == [bytes.fromhex("55 AA 06 09 A0 8C 00 00 00 C3")]
 
 
 def test_move_degrees_converts_to_steps():
     port = FakeSerial()
     controller = CL01AController(serial_port=port)
-    platform = RotationPlatform(controller, MotionConfig(speed=45, pulses_per_revolution=3200))
-    assert platform.move_degrees(90) == 800
-    assert port.writes[-1] == bytes.fromhex("55 AA 08 90 01 20 03 00 00 C3")
+    platform = RotationPlatform(controller, MotionConfig())
+    assert platform.move_degrees(90) == 72_000
+    assert port.writes[-1] == bytes.fromhex("55 AA 08 A0 8C 40 19 01 00 C3")
 
 
 def test_status_query_and_close():

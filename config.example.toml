@@ -11,8 +11,8 @@ direction = "clockwise"
 speed = 45.0
 speed_unit = "degrees_per_second"
 
-# 必须按电机步数、驱动器细分、减速比和实测结果标定
-pulses_per_revolution = 3200
+# 当前转台实测 1600 脉冲旋转 2°，即 288000 脉冲/圈
+pulses_per_revolution = 288000
 
 # 若实际接线导致方向相反，改为 false
 clockwise_is_protocol_forward = true

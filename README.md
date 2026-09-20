@@ -92,7 +92,7 @@ timeout_seconds = 0.5
 direction = "clockwise"
 speed = 45.0
 speed_unit = "degrees_per_second"
-pulses_per_revolution = 3200
+pulses_per_revolution = 288000
 clockwise_is_protocol_forward = true
 ```
 
@@ -119,9 +119,9 @@ clockwise_is_protocol_forward = true
 脉冲频率 = 每秒转数 × 每圈脉冲数
 ```
 
-应以实际转台转满一圈的实测脉冲数填写 `pulses_per_revolution`。例如每圈 `3200` 脉冲、速度 `45°/s`，最终发送速度为 `400` 脉冲/秒。
+当前转台实测 `1600` 脉冲旋转 `2°`，因此每度需要 `800` 脉冲，每圈需要 `288000` 脉冲。配置速度为 `45°/s` 时，程序发送 `36000` 脉冲/秒，理论上 8 秒转一圈。
 
-CL-01A 接受 `400-40000` 脉冲/秒。程序会在连接或启动前校验换算结果，超出范围时不会发送运动命令。
+CL-01A 接受 `400-40000` 脉冲/秒。按当前 `288000` 脉冲/圈标定，理论角速度范围为 `0.5-50°/s`；`45°/s` 已达到控制器频率上限的 90%。程序会在连接或启动前校验换算结果，超出范围时不会发送运动命令。
 
 ### 校准方向
 

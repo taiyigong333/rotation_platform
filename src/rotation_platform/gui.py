@@ -65,7 +65,7 @@ class RotationPlatformGUI:
         self.port_var = tk.StringVar(value="/dev/ttyUSB0")
         self.speed_var = tk.StringVar(value="45")
         self.unit_var = tk.StringVar(value=UNIT_LABELS[SpeedUnit.DEGREES_PER_SECOND])
-        self.pulses_var = tk.StringVar(value="3200")
+        self.pulses_var = tk.StringVar(value="288000")
         self.direction_var = tk.StringVar(value=Direction.CLOCKWISE.value)
         self.clockwise_forward_var = tk.BooleanVar(value=True)
         self.connection_var = tk.StringVar(value="未连接")

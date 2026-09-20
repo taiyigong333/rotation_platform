@@ -45,7 +45,7 @@ class MotionConfig:
     direction: Direction = Direction.CLOCKWISE
     speed: float = 45.0
     speed_unit: SpeedUnit = SpeedUnit.DEGREES_PER_SECOND
-    pulses_per_revolution: int = 3200
+    pulses_per_revolution: int = 288_000
     clockwise_is_protocol_forward: bool = True
 
     def __post_init__(self) -> None:

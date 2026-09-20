@@ -24,6 +24,12 @@ def test_supported_units_convert_to_same_frequency(speed, unit):
     assert speed_to_hz(speed, unit, 3200) == 400
 
 
+def test_calibrated_platform_default_speed():
+    motion = MotionConfig()
+    assert motion.pulses_per_revolution == 288_000
+    assert motion.speed_hz == 36_000
+
+
 def test_direction_mapping_can_be_reversed():
     normal = MotionConfig(
         direction=Direction.CLOCKWISE,
