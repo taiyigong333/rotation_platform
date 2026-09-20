@@ -19,8 +19,9 @@
 ├── config.example.toml        # 配置模板
 ├── pyproject.toml             # uv/Python 项目定义
 ├── docs/
-│   ├── serial-interface-guide.md # 串口查找与验证
-│   └── config-reference.md       # 配置参数完整说明
+│   ├── serial-interface-guide.md     # 串口查找与验证
+│   ├── config-reference.md           # 配置参数完整说明
+│   └── usb-serial-troubleshooting.md # USB 串口故障排查
 ├── src/rotation_platform/
 │   ├── config.py              # TOML 配置与速度换算
 │   ├── protocol.py            # CL-01A 帧编码/状态解码
@@ -77,6 +78,7 @@ sudo apt install python3-tk
 
 - [串口接口查找与验证](./docs/serial-interface-guide.md)：识别 `/dev/ttyUSB*`、稳定设备路径、权限和连接验证。
 - [配置参数说明](./docs/config-reference.md)：所有配置字段、速度单位、换算公式、有效范围和方向标定。
+- [USB 串口故障排查与解决](./docs/usb-serial-troubleshooting.md)：处理 CH341、`brltty`、`error -71`、权限和项目命令问题。
 
 编辑 `config.toml`：
 
@@ -226,6 +228,8 @@ git commit -m "描述本次修改"
 本项目忽略虚拟环境、缓存、构建产物、本机 `config.toml` 和运行环境使用的 `.git-local`。应提交不含设备私有参数的 `config.example.toml`。
 
 ## 故障排查
+
+完整诊断流程见 [USB 串口故障排查与解决](./docs/usb-serial-troubleshooting.md)。
 
 | 现象 | 检查项 |
 | --- | --- |

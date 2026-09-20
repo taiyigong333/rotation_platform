@@ -2,6 +2,8 @@
 
 本文说明如何在 Linux 中找到连接 CL-01A 的串口设备，并把正确的设备路径写入 `config.toml`。这里的“接口”指 Linux 串口设备文件，例如 `/dev/ttyUSB0`，不是 Python 函数接口。
 
+若遇到 `brltty` 抢占 CH341、`error -71`、串口权限不足或 `uv` 找不到命令，请直接参考 [USB 串口故障排查与解决](./usb-serial-troubleshooting.md)。
+
 ## 1. 确认物理连接
 
 本项目使用以下链路：
