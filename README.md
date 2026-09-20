@@ -18,6 +18,9 @@
 .
 ├── config.example.toml        # 配置模板
 ├── pyproject.toml             # uv/Python 项目定义
+├── docs/
+│   ├── serial-interface-guide.md # 串口查找与验证
+│   └── config-reference.md       # 配置参数完整说明
 ├── src/rotation_platform/
 │   ├── config.py              # TOML 配置与速度换算
 │   ├── protocol.py            # CL-01A 帧编码/状态解码
@@ -69,6 +72,11 @@ sudo apt install python3-tk
 ```
 
 ## 配置
+
+详细资料：
+
+- [串口接口查找与验证](./docs/serial-interface-guide.md)：识别 `/dev/ttyUSB*`、稳定设备路径、权限和连接验证。
+- [配置参数说明](./docs/config-reference.md)：所有配置字段、速度单位、换算公式、有效范围和方向标定。
 
 编辑 `config.toml`：
 
