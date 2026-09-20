@@ -1,0 +1,18 @@
+[serial]
+port = "/dev/ttyUSB0"
+baudrate = 115200
+timeout_seconds = 0.5
+
+[motion]
+# clockwise 或 counterclockwise
+direction = "clockwise"
+
+# 支持 degrees_per_second、rpm、seconds_per_revolution、radians_per_second
+speed = 45.0
+speed_unit = "degrees_per_second"
+
+# 必须按电机步数、驱动器细分、减速比和实测结果标定
+pulses_per_revolution = 3200
+
+# 若实际接线导致方向相反，改为 false
+clockwise_is_protocol_forward = true
